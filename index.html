@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gomang-search</title>
+    <style>
+        body { 
+            background-color: #111111; 
+            color: #ffffff; 
+            font-family: Arial, sans-serif; 
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .login-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #ff6600;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background-color: #ffffff;
+            color: #ff6600;
+            border-color: #ff6600;
+        }
+
+        h1 {
+            color: #ff6600; 
+            margin: 60px 0 20px 0;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+        }
+
+        .search-box {
+            display: flex;
+            width: 100%;
+            max-width: 600px;
+            background: #ffffff;
+            border: 3px solid #ff6600;
+            border-radius: 25px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            outline: none;
+            color: #111111;
+        }
+
+        .search-btn {
+            background-color: #ff6600;
+            color: #ffffff;
+            border: none;
+            padding: 0 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Tempat Menampilkan Hasil Pencarian Baru */
+        #search-results {
+            width: 100%;
+            max-width: 700px;
+            text-align: left;
+            display: none;
+        }
+
+        .result-item {
+            background: #222222;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #ff6600;
+        }
+
+        .result-item a {
+            color: #ff6600;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .result-item a:hover {
+            text-decoration: underline;
+        }
+
+        .result-item p {
+            color: #dddddd;
+            margin: 5px 0 0 0;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="Login.html" class="login-btn">Login</a>
+
+    <h1>Gomang-search</h1>
+
+    <div class="search-box">
+        <input type="text" id="keyword" class="search-input" placeholder="Ketik apa saja di sini..." required>
+        <button onclick="cariSekarang()" class="search-btn">Cari</button>
+    </div>
+
+    <!-- Wadah Hasil Pencarian Terbuka (Bukan iframe lagi) -->
+    <div id="search-results"></div>
+
+    <script>
+        function cariSekarang() {
+            var kataKunci = document.getElementById('keyword').value;
+            var wadahHasil = document.getElementById('search-results');
+            
+            if (kataKunci.trim() === "") {
+                alert("Kolom pencarian tidak boleh kosong!");
+                return;
+            }
+
+            // Menampilkan status loading sebentar
+            wadahHasil.style.display = "block";
+            wadahHasil.innerHTML = "<p style='color: #ff6600; text-align: center;'>Sedang mencari informasi...</p>";
+
+            // Menggunakan API Pencarian Terbuka gratis untuk menarik data
+            var url = "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=" + encodeURIComponent(kataKunci) + "&format=json&origin=*";
+
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    wadahHasil.innerHTML = ""; // Bersihkan teks loading
+                    
+                    var hasil = data.query.search;
+                    
+                    if (hasil.length === 0) {
+                        wadahHasil.innerHTML = "<p style='color: #fff; text-align: center;'>Hasil tidak ditemukan. Coba kata kunci lain!</p>";
+                        return;
+                    }
+
+                    // Menyusun hasil ke dalam desain hitam-orange
+                    hasil.forEach(item => {
+                        var linkSitus = "https://en.wikipedia.org/wiki/" + encodeURIComponent(item.title);
+                        var elemen = `
+                            <div class="result-item">
+                                <a href="${linkSitus}" target="_blank">${item.title}</a>
+                                <p>${item.snippet}...</p>
+                            </div>
+                        `;
+                        wadahHasil.innerHTML += elemen;
+                    });
+                })
+                .catch(error => {
+                    wadahHasil.innerHTML = "<p style='color: red; text-align: center;'>Gagal memuat data. Periksa koneksi internet Anda.</p>";
+                });
+        }
+    </script>
+
+</body>
+</html>

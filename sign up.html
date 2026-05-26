@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Sign up</title>
+    <link rel="stylesheet" href="sign up.css">
+    
+    <style>
+        /* Gaya untuk loading overlay bawaan kamu agar menutup layar penuh */
+        #loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 9999;
+        }
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        #loading-overlay p {
+            margin-top: 15px;
+            font-size: 18px;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <!-- 1. Menambahkan id="signUpForm" di sini -->
+        <form id="signUpForm">
+            <h1>Create Account</h1>
+            
+            <div class="input-box">
+                <!-- 2. Menambahkan id="signUpUsername" -->
+                <input type="text" id="signUpUsername" placeholder="Username" required>
+            </div>
+            
+            <div class="input-box">
+                <!-- 3. Menambahkan id="signUpEmail" -->
+                <input type="email" id="signUpEmail" placeholder="Enter your email" required>
+            </div>
+
+            <!-- 4. BARU: Kolom Input Nomor HP sesuai kebutuhan kamu -->
+            <div class="input-box">
+                <input type="tel" id="signUpPhone" placeholder="Enter your phone number" required>
+            </div>
+            
+            <div class="input-box">
+                <!-- 5. Menambahkan id="signUpPassword" -->
+                <input type="password" id="signUpPassword" placeholder="Password" required>
+            </div>
+
+            <!-- 6. Memperbaiki tombol (tanpa tag <a>) agar diproses JavaScript dulu -->
+            <button type="submit" class="btn">Sign up</button>
+
+            <div class="register-link">
+                <p>I have an account! <a href="Login.html">Sign in</a></p>
+            </div>
+        </form>
+    </div>
+
+    <!-- Animasi Loading Screen -->
+    <div id="loading-overlay">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <!-- Memanggil script efek loading -->
+    <script src="loading.js"></script>
+    
+    <!-- Memanggil script utama untuk simpan data ke JSON Vercel -->
+
+</body>
+
+</html>
+

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="Login.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <style>
+        /* Gaya untuk pesan status/error */
+        .status-message {
+            color: #ff4d4d;
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .hidden {
+            display: none !important;
+        }
+
+        /* Gaya untuk loading overlay bawaan kamu */
+        #loading-overlay {
+            position: fixed; /* Diubah ke fixed agar menutup satu layar penuh */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 9999; /* Biar paling depan */
+        }
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db; /* Warna spinner biru, bisa kamu ganti */
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        #loading-overlay p {
+            margin-top: 15px;
+            font-size: 18px;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <!-- 1. Menambahkan id="loginForm" di sini -->
+        <form id="loginForm">
+            <h1>Sign in</h1>
+
+            <!-- Tempat memunculkan pesan kalau salah password/username -->
+            <div id="statusMessage" class="status-message hidden"></div>
+
+            <div class="input-box">
+                <!-- 2. Menambahkan id="username" di sini -->
+                <input type="text" id="username" placeholder="Username" required>
+                <i class='bx bxs-user'></i>
+            </div>
+            <div class="input-box">
+                <!-- 3. Menambahkan id="password" di sini -->
+                <input type="password" id="password" placeholder="Password" required>
+                <i class='bx bxs-lock-alt'></i>
+            </div>
+
+            <div class="remember-forgot">
+                <!-- 4. Menambahkan id="rememberMe" di sini -->
+                <label><input type="checkbox" id="rememberMe"> Remember me</label>
+                <a href="forgot password.html">Forgot password?</a>
+            </div>
+
+            <!-- 5. Tombol login diperbaiki (tanpa tag <a>) agar dicek dulu oleh JavaScript -->
+                <a href="index.html" type="submit" class="btn btn-link">Login</a>
+
+            <div class="register-link">
+                <p>Don't have an account? <a href="sign up.html">Sign up</a></p>
+            </div>
+        </form>
+    </div>
+
+    <!-- Animasi Loading Screen -->
+    <div id="loading-overlay">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <!-- Memanggil script efek loading -->
+    <script src="loading.js"></script>
+    
+    <!-- Memanggil script utama login (Koneksi JSON Vercel) -->
+
+</body>
+
+</html>
+
